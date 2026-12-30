@@ -1,0 +1,19 @@
+services:
+  evidence-hotline:
+    build: .
+    image: evidence-hotline:local
+    ports:
+      - "8000:8000"
+    environment:
+      HOTLINE_MODE: ${HOTLINE_MODE:-sim}
+      HOTLINE_PUBLIC_BASE_URL: ${HOTLINE_PUBLIC_BASE_URL:-http://localhost:8000}
+      HOTLINE_WELCOME_GREETING: ${HOTLINE_WELCOME_GREETING:-}
+      HOTLINE_LLM_POLISH: ${HOTLINE_LLM_POLISH:-0}
+      TWILIO_ACCOUNT_SID: ${TWILIO_ACCOUNT_SID:-}
+      TWILIO_AUTH_TOKEN: ${TWILIO_AUTH_TOKEN:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      BEDROCK_REGION: ${BEDROCK_REGION:-}
+      BEDROCK_MODEL_ID: ${BEDROCK_MODEL_ID:-}
+      BEDROCK_PROFILE: ${BEDROCK_PROFILE:-}
+      HOTLINE_ESCALATION_WEBHOOK_URL: ${HOTLINE_ESCALATION_WEBHOOK_URL:-}
+    restart: unless-stopped
